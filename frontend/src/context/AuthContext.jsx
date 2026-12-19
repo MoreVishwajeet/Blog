@@ -9,10 +9,6 @@ export function AuthProvider({ children }) {
   const refreshUser = async () => {
     try {
       const res = await fetch("/api/user/me", { credentials: "include" });
-
-      const data = await res.json();
-      console.log(data);
-
       if (res.ok) {
         const data = await res.json();
         setUser(data.user || null);

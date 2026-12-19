@@ -12,4 +12,12 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': 'http://localhost:8000',
+      '/images': 'http://localhost:8000',
+      '/uploads': 'http://localhost:8000',
+    },
+  },
 })

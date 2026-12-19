@@ -1,6 +1,6 @@
-require("dotenv").config();
-
 const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, ".env") });
+
 const express = require("express");
 const cookiePaser = require("cookie-parser");
 
@@ -24,7 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookiePaser());
 app.use(checkForAuthenticationCookie("token"));
-app.use(express.static(path.resolve("./public")));
+app.use(express.static(path.resolve(__dirname, "public")));
 
 app.use("/api/user", userRoute);
 app.use("/api/blog", blogRoute);
@@ -33,7 +33,7 @@ app.get("/user/logout", (req, res) => {
   return res.clearCookie("token").redirect("/");
 });
 
-const clientDistPath = path.resolve(__dirname, "client/dist");
+const clientDistPath = path.resolve(__dirname, "../frontend/dist");
 app.use(express.static(clientDistPath));
 
 app.get(/^(?!\/(?:api|images|uploads)(?:\/|$)).*/, (req, res) => {
