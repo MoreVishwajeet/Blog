@@ -278,8 +278,6 @@ Open `http://localhost:8000` in your browser.
 
 ## AI Development Experience (Code0)
 
-*Note: Summarize your own experience with Code0 here and adjust any details below to match how you used it.*
-
 While separating the application into distinct `frontend/` and `backend/` folders and getting everything running cleanly, AI assistance (Code0) helped speed up debugging, configuration alignment, and verification without altering the simplicity or structure of the original codebase.
 
 ### Specific Tasks Completed with AI Assistance
@@ -294,6 +292,7 @@ While separating the application into distinct `frontend/` and `backend/` folder
 
 ## Future Improvements & Notes
 
+- UI enhancement
 - Move the JWT secret in `backend/services/authentication.js` to an environment variable (`JWT_SECRET`).
 - In `backend/models/user.js`, change `if (!user.isModified("password")) return next();` to `return;` since Mongoose 9 pre-save hooks run without a `next` callback parameter.
 - Add a root `.gitignore` covering `node_modules/`, `.env`, and `frontend/dist/`.
